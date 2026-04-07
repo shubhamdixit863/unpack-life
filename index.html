@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unpack — Feel Like Yourself Again</title>
+<meta name="description" content="Affordable, human counselling for young Indians navigating loneliness, career confusion, and city life. Starting at Rs.299. First call free."/>
+<meta property="og:title" content="Unpack — Feel Like Yourself Again"/>
+<meta property="og:description" content="Judgment-free counselling for the 20s that nobody warned you about. First call free."/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#1a0533"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;font-weight:300;color:#1a0533;background:#faf5ff;overflow-x:hidden;cursor:none}
+
+:root{
+  --p50:#faf5ff;--p100:#f3e8ff;--p200:#e9d5ff;--p300:#d8b4fe;
+  --p400:#c084fc;--p500:#a855f7;--p600:#9333ea;--p700:#7e22ce;
+  --p800:#6b21a8;--p900:#3b0764;
+  --ink:#1a0533;--fog:#7c6fa0;--white:#ffffff;
+  --expo:cubic-bezier(0.16,1,0.3,1);
+}
+
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4}
+
+/* CURSOR */
+.cursor{position:fixed;top:0;left:0;z-index:9999;width:12px;height:12px;background:var(--p600);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s var(--expo),height .3s var(--expo),background .3s;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;top:0;left:0;z-index:9998;width:36px;height:36px;border:1.5px solid var(--p400);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .4s,height .4s,opacity .3s;opacity:.6}
+.cursor.hov{width:6px;height:6px;background:var(--p800)}
+.cursor-ring.hov{width:52px;height:52px;opacity:.3}
+
+/* LOGO */
+.brand{display:inline-flex;flex-direction:column;gap:0;text-decoration:none}
+.brand-top{display:flex;align-items:flex-end;gap:7px;font-family:'DM Serif Display',serif;font-weight:400;letter-spacing:-.03em;line-height:.95;color:var(--ink)}
+.brand-glow{width:11px;height:11px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#e879f9,#7c3aed);box-shadow:0 0 12px rgba(168,85,247,.55);margin-bottom:8px}
+.brand-sub{font-family:'DM Serif Display',serif;font-style:italic;color:rgba(107,33,168,.5);letter-spacing:.01em;padding-left:1px}
+.brand-nav .brand-top{font-size:1.5rem}
+.brand-nav .brand-glow{width:9px;height:9px;margin-bottom:7px}
+.brand-nav .brand-sub{font-size:.56rem}
+.brand-hero .brand-top{font-size:2.8rem;color:var(--white)}
+.brand-hero .brand-glow{width:13px;height:13px;margin-bottom:10px}
+.brand-hero .brand-sub{font-size:.8rem;color:rgba(192,132,252,.5)}
+.brand-cta .brand-top{font-size:3.2rem;color:var(--ink)}
+.brand-cta .brand-glow{width:15px;height:15px;box-shadow:0 0 20px rgba(168,85,247,.6);margin-bottom:11px}
+.brand-cta .brand-sub{font-size:.9rem;color:rgba(107,33,168,.45)}
+.brand-footer .brand-top{color:var(--white)}
+.brand-footer .brand-sub{color:rgba(192,132,252,.4)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:22px 64px;transition:background .5s,box-shadow .5s,padding .4s}
+nav.scrolled{background:rgba(250,245,255,.92);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 rgba(168,85,247,.12);padding:14px 64px}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--fog);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--p700)}
+.nav-cta{background:var(--ink);color:var(--white)!important;padding:11px 28px;border-radius:100px;font-size:.82rem!important;font-weight:500!important;letter-spacing:.04em!important;text-transform:none!important;transition:background .3s,transform .2s!important}
+.nav-cta:hover{background:var(--p700)!important;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 64px 80px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--ink) 0%,#2d0b5e 50%,#1a0533 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;animation:orbFloat 14s ease-in-out infinite}
+.orb-1{width:500px;height:500px;background:rgba(192,132,252,.14);top:-120px;right:5%;animation-delay:0s}
+.orb-2{width:350px;height:350px;background:rgba(168,85,247,.1);bottom:0;left:0;animation-delay:-5s}
+.orb-3{width:220px;height:220px;background:rgba(232,121,249,.1);top:35%;right:28%;animation-delay:-9s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-28px) scale(1.04)}66%{transform:translate(-12px,18px) scale(.96)}}
+
+.hero-inner{position:relative;z-index:1;max-width:1100px}
+.hero-logo-wrap{margin-bottom:32px;opacity:0;animation:fadeUp .8s .2s var(--expo) forwards}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.22);border-radius:100px;padding:6px 18px;font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--p300);margin-bottom:28px;opacity:0;animation:fadeUp .8s .35s var(--expo) forwards}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--p400);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:400;line-height:.97;letter-spacing:-.03em;color:var(--white);margin-bottom:36px;opacity:0;animation:fadeUp .9s .5s var(--expo) forwards}
+.hero-h1 em{font-style:italic;color:var(--p300)}
+.hero-h1 .grad{background:linear-gradient(135deg,#e879f9 0%,var(--p400) 50%,var(--p300) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;opacity:0;animation:fadeUp .9s .68s var(--expo) forwards}
+.hero-desc{max-width:400px;font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,.5)}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:14px;flex-shrink:0}
+
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#e879f9,var(--p700));color:var(--white);padding:18px 40px;border-radius:100px;font-size:.95rem;font-weight:500;text-decoration:none;transition:transform .25s var(--expo),box-shadow .3s,opacity .3s;box-shadow:0 4px 30px rgba(168,85,247,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(168,85,247,.45);opacity:.92}
+.btn-arr{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:transform .3s}
+.btn-primary:hover .btn-arr{transform:translateX(3px)}
+.btn-ghost{font-size:.85rem;color:rgba(255,255,255,.4);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .3s}
+.btn-ghost:hover{color:var(--p300)}
+
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:52px;opacity:0;animation:fadeUp .9s .85s var(--expo) forwards}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:100px;padding:8px 16px;font-size:.72rem;color:rgba(255,255,255,.5);letter-spacing:.03em}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--p400)}
+
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1;opacity:0;animation:fadeUp 1s 1.3s var(--expo) forwards}
+.scroll-hint span{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(168,85,247,.6),transparent);animation:sPulse 2s ease-in-out infinite}
+@keyframes sPulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--ink);padding:18px 0;overflow:hidden;position:relative;z-index:1}
+.marquee-track{display:flex;animation:mScroll 28s linear infinite;white-space:nowrap}
+.marquee-item{display:inline-flex;align-items:center;gap:14px;padding:0 36px;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);flex-shrink:0}
+.msep{color:var(--p500)}
+@keyframes mScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:120px 64px;position:relative;z-index:1}
+.inner{max-width:1200px;margin:0 auto}
+.label{display:inline-block;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--p600);margin-bottom:20px}
+.h2{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:400;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+.h2 em{font-style:italic;color:var(--p600)}
+.body-lg{font-size:1.05rem;color:var(--fog);line-height:1.75;max-width:500px}
+
+/* FOR YOU */
+.for-section{background:var(--white)}
+.for-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:72px}
+.for-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--p100);border-radius:24px;overflow:hidden}
+.for-card{background:var(--white);padding:48px 36px;position:relative;transition:background .35s;cursor:default}
+.for-card:hover{background:var(--p50)}
+.for-icon{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,var(--p100),var(--p200));display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:28px;transition:transform .35s var(--expo)}
+.for-card:hover .for-icon{transform:scale(1.08) rotate(-4deg)}
+.for-num{position:absolute;top:24px;right:26px;font-family:'DM Serif Display',serif;font-size:3rem;font-weight:400;color:var(--p100);line-height:1}
+.for-card h3{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;margin-bottom:12px}
+.for-card p{font-size:.88rem;color:var(--fog);line-height:1.7}
+
+/* SERVICES */
+.services-section{background:var(--p50)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.svc-card{background:var(--white);border-radius:24px;padding:44px 36px;border:1px solid rgba(168,85,247,.1);position:relative;overflow:hidden;transition:transform .4s var(--expo),box-shadow .4s,border-color .3s}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#e879f9,var(--p600));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--expo)}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(107,33,168,.1);border-color:rgba(168,85,247,.2)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card.featured{background:linear-gradient(150deg,var(--p800) 0%,var(--p900) 100%);color:var(--white);border:none}
+.svc-card.featured::after{display:none}
+.svc-chip{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(135deg,var(--p500),var(--p400));color:white;padding:5px 14px;border-radius:100px;margin-bottom:28px}
+.svc-card.featured .svc-chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2)}
+.svc-card h3{font-family:'DM Serif Display',serif;font-size:1.55rem;font-weight:400;margin-bottom:12px}
+.svc-card p{font-size:.87rem;color:var(--fog);line-height:1.7;margin-bottom:32px}
+.svc-card.featured p{color:rgba(255,255,255,.55)}
+.price-num{font-family:'DM Serif Display',serif;font-size:2.4rem;font-weight:400;color:var(--p700)}
+.svc-card.featured .price-num{color:var(--p300)}
+.price-per{font-size:.8rem;color:var(--fog)}
+.svc-card.featured .price-per{color:rgba(255,255,255,.35)}
+.svc-features{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:9px}
+.svc-features li{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--fog)}
+.svc-card.featured .svc-features li{color:rgba(255,255,255,.5)}
+.svc-features li::before{content:'';width:16px;height:16px;border-radius:50%;flex-shrink:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='8' fill='%239333ea' fill-opacity='0.15'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='%239333ea' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.svc-card.featured .svc-features li::before{background:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8' cy='8' r='8' fill='rgba(255,255,255,0.15)'/%3E%3Cpath d='M5 8l2 2 4-4' stroke='rgba(255,255,255,0.7)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* HOW IT WORKS */
+.how-section{background:var(--white)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:56px 1fr;gap:22px;padding:30px 0;border-bottom:1px solid var(--p100)}
+.step:last-child{border-bottom:none}
+.step:hover .step-n{background:var(--p700);color:white}
+.step-n{width:46px;height:46px;border-radius:13px;background:var(--p100);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.25rem;font-weight:400;color:var(--p700);flex-shrink:0;margin-top:2px;transition:background .3s,color .3s}
+.step-content h3{font-family:'DM Serif Display',serif;font-size:1.25rem;font-weight:400;margin-bottom:6px}
+.step-content p{font-size:.87rem;color:var(--fog);line-height:1.7}
+
+.how-visual{position:relative;height:500px}
+.hc{position:absolute;left:0;right:0;border-radius:24px;padding:36px;transition:transform .5s var(--expo)}
+.hc1{top:0;background:linear-gradient(145deg,var(--p700),var(--p900));color:white;height:265px}
+.hc2{bottom:40px;right:-20px;left:20px;background:var(--white);border:1px solid var(--p100);box-shadow:0 12px 50px rgba(107,33,168,.1);height:182px}
+.hc3{bottom:0;right:0;left:50px;background:var(--p100);height:104px;display:flex;align-items:center;gap:16px;padding:24px 28px}
+.how-visual:hover .hc1{transform:translateY(-8px) rotate(-1deg)}
+.how-visual:hover .hc2{transform:translateY(-4px) rotate(.5deg)}
+.how-visual:hover .hc3{transform:translateY(-2px)}
+.hc1 h4{font-family:'DM Serif Display',serif;font-size:1.75rem;font-weight:400;line-height:1.2;margin-bottom:20px}
+.hc1 h4 em{font-style:italic;color:var(--p300)}
+.avatars{display:flex}
+.av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-left:-8px}
+.av:first-child{margin-left:0}
+.hc-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.13);border-radius:100px;padding:6px 14px;font-size:.72rem;margin-top:14px}
+.hc-tag-dot{width:6px;height:6px;border-radius:50%;background:#4ade80}
+.hc2 h4{font-family:'DM Serif Display',serif;font-size:1.1rem;font-weight:400;margin-bottom:7px}
+.hc2 p{font-size:.8rem;color:var(--fog);line-height:1.6}
+.hc2-pills{display:flex;align-items:center;gap:8px;margin-top:12px}
+.hc2-pill{background:var(--p100);color:var(--p700);border-radius:100px;padding:4px 12px;font-size:.7rem;font-weight:500}
+.hc3-icon{width:40px;height:40px;border-radius:12px;background:var(--p200);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.hc3-text strong{display:block;font-size:.84rem;font-weight:500}
+.hc3-text span{font-size:.73rem;color:var(--fog)}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--ink);color:var(--white);overflow:hidden}
+.testi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px}
+.testi-section .label{color:var(--p400)}
+.testi-section .h2{color:var(--white);margin-bottom:0}
+.testi-section .h2 em{color:var(--p400)}
+.testi-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.testi-col{display:flex;flex-direction:column;gap:20px}
+.testi-card{border-radius:20px;padding:40px;transition:transform .4s var(--expo)}
+.testi-card:hover{transform:translateY(-4px)}
+.t-large{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:52px}
+.t-purple{background:linear-gradient(145deg,rgba(168,85,247,.2),rgba(107,33,168,.3));border:1px solid rgba(168,85,247,.2)}
+.t-light{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.t-stars{color:var(--p400);font-size:.85rem;margin-bottom:20px;letter-spacing:2px}
+.t-quote{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;font-style:italic;line-height:1.65;color:rgba(255,255,255,.85);margin-bottom:28px}
+.t-large .t-quote{font-size:1.5rem}
+.t-author strong{display:block;font-size:.88rem;font-weight:500;color:var(--white)}
+.t-author span{font-size:.77rem;color:rgba(255,255,255,.35)}
+
+/* PRICING */
+.pricing-strip{background:var(--p50);padding:80px 64px}
+.pricing-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.pricing-text h2{font-family:'DM Serif Display',serif;font-size:2.1rem;font-weight:400;letter-spacing:-.02em;margin-bottom:6px}
+.pricing-text p{font-size:.88rem;color:var(--fog)}
+.pricing-pills{display:flex;gap:12px;flex-wrap:wrap}
+.ppill{background:var(--white);border:1px solid var(--p200);border-radius:16px;padding:16px 24px;text-align:center;transition:border-color .3s,transform .3s}
+.ppill:hover{border-color:var(--p400);transform:translateY(-2px)}
+.ppill strong{display:block;font-family:'DM Serif Display',serif;font-size:1.55rem;font-weight:400;color:var(--p700)}
+.ppill span{font-size:.7rem;color:var(--fog);letter-spacing:.04em}
+
+/* FAQ */
+.faq-section{background:var(--white)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--p100);overflow:hidden}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;font-family:'DM Serif Display',serif;font-size:1.12rem;font-weight:400;color:var(--ink);text-align:left;letter-spacing:-.01em;transition:color .3s}
+.faq-q:hover{color:var(--p700)}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:var(--p100);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--p700);flex-shrink:0;transition:background .3s,transform .4s var(--expo)}
+.faq-item.open .faq-icon{background:var(--p700);color:white;transform:rotate(45deg)}
+.faq-a{font-size:.87rem;color:var(--fog);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .4s var(--expo),padding-bottom .4s}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:24px}
+.faq-aside{background:linear-gradient(145deg,var(--p700),var(--p900));border-radius:24px;padding:52px 44px;display:flex;flex-direction:column;justify-content:space-between;color:white}
+.faq-aside h3{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:400;line-height:1.2;margin-bottom:14px}
+.faq-aside h3 em{font-style:italic;color:var(--p300)}
+.faq-aside p{font-size:.87rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:36px}
+.faq-aside a{display:inline-flex;align-items:center;gap:10px;background:white;color:var(--p800);padding:14px 28px;border-radius:100px;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .3s,transform .3s;align-self:flex-start}
+.faq-aside a:hover{background:var(--p100);transform:translateY(-2px)}
+
+/* CTA */
+.cta-section{background:var(--p50);padding:140px 64px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.1) 0%,transparent 65%);pointer-events:none}
+.cta-logo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:40px;position:relative;z-index:1}
+.cta-section .label{display:block;margin-bottom:16px;position:relative;z-index:1}
+.cta-section .h2{max-width:600px;margin:0 auto 18px;position:relative;z-index:1}
+.cta-section .body-lg{margin:0 auto 48px;position:relative;z-index:1}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--p300);color:var(--p700);padding:17px 36px;border-radius:100px;font-size:.92rem;font-weight:500;text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
+.btn-outline:hover{border-color:var(--p600);background:var(--p100);transform:translateY(-2px)}
+.cta-note{margin-top:24px;font-size:.76rem;color:var(--fog);letter-spacing:.02em;position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:var(--ink);padding:64px 64px 40px}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:60px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-desc{margin-top:14px;font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.7;max-width:240px}
+.footer-crisis{margin-top:18px;display:block;font-size:.7rem;color:var(--p400);letter-spacing:.03em}
+.footer-col h5{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col a{font-size:.84rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
+.footer-col a:hover{color:var(--p300)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:32px;font-size:.73rem;color:rgba(255,255,255,.2)}
+.footer-bottom a{color:rgba(255,255,255,.2);text-decoration:none;transition:color .3s}
+.footer-bottom a:hover{color:var(--p400)}
+
+/* REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .75s var(--expo),transform .75s var(--expo)}
+.sr.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* MOBILE */
+@media(max-width:900px){
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+  nav{padding:18px 24px}
+  nav.scrolled{padding:14px 24px}
+  .nav-links{display:none}
+  .hero{padding:110px 24px 80px}
+  .hero-h1{font-size:clamp(2.8rem,12vw,4rem)}
+  .hero-bottom{flex-direction:column;align-items:flex-start}
+  .hero-actions{align-items:flex-start}
+  .section{padding:80px 24px}
+  .for-header,.for-grid,.services-grid,.how-grid,.testi-grid{grid-template-columns:1fr}
+  .how-visual{display:none}
+  .testi-header{flex-direction:column;align-items:flex-start;gap:16px}
+  .pricing-strip{padding:60px 24px}
+  .pricing-inner{flex-direction:column;align-items:flex-start}
+  .faq-grid{grid-template-columns:1fr}
+  .faq-aside{margin-top:20px}
+  .cta-section{padding:80px 24px}
+  footer{padding:48px 24px 32px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="brand brand-nav" aria-label="Unpack">
+    <div class="brand-top">Unpack<span class="brand-glow"></span></div>
+    <div class="brand-sub">feel like yourself again</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#for-you">For You</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="https://wa.me/message/X2LDINUBTC2DD1" class="nav-cta" target="_blank" rel="noopener">Book Free Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-inner">
+    <div class="hero-logo-wrap">
+      <a href="#" class="brand brand-hero" aria-label="Unpack">
+        <div class="brand-top">Unpack<span class="brand-glow"></span></div>
+        <div class="brand-sub">feel like yourself again</div>
+      </a>
+    </div>
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Counselling for Young India in the City
+    </div>
+    <h1 class="hero-h1">
+      You moved cities.<br/>
+      <em>Now find</em><br/>
+      <span class="grad">yourself.</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">Judgment-free, affordable counselling for the 20s that nobody warned you about — the loneliness, the confusion, the pressure to have it all figured out.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/message/X2LDINUBTC2DD1" class="btn-primary" target="_blank" rel="noopener">
+          Book Your Free Discovery Call
+          <span class="btn-arr">&#8594;</span>
+        </a>
+        <a href="#services" class="btn-ghost">See our sessions &#8595;</a>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-dot"></span> First call free</span>
+      <span class="badge"><span class="badge-dot"></span> 100% confidential</span>
+      <span class="badge"><span class="badge-dot"></span> Licensed counsellors</span>
+      <span class="badge"><span class="badge-dot"></span> Starting Rs.299</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Online Sessions <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Licensed Counsellors <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">100% Confidential <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Starting at Rs.299 <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">First Call Free <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">No Judgement <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Real Humans <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Young India <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Online Sessions <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Licensed Counsellors <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">100% Confidential <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Starting at Rs.299 <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">First Call Free <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">No Judgement <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Real Humans <span class="msep">&#10022;</span></span>
+    <span class="marquee-item">Young India <span class="msep">&#10022;</span></span>
+  </div>
+</div>
+
+<!-- FOR YOU -->
+<section class="section for-section" id="for-you">
+  <div class="inner">
+    <div class="for-header">
+      <div>
+        <span class="label sr">Who it's for</span>
+        <h2 class="h2 sr">Built for people<br/><em>exactly like you</em></h2>
+      </div>
+      <p class="body-lg sr">You left everything familiar to chase something better. That takes courage — and it comes with a cost no one talks about.</p>
+    </div>
+    <div class="for-grid">
+      <div class="for-card sr">
+        <div class="for-icon">&#127749;</div>
+        <div class="for-num">01</div>
+        <h3>The Lonely Professional</h3>
+        <p>You have the job, the flat, the routine — but nobody to really talk to at the end of the day. The city is full of people and you've never felt more alone.</p>
+      </div>
+      <div class="for-card sr">
+        <div class="for-icon">&#127891;</div>
+        <div class="for-num">02</div>
+        <h3>The Overwhelmed Student</h3>
+        <p>New city, new pressure, new version of yourself you're supposed to be. It feels like too much, and you don't want to worry the people back home.</p>
+      </div>
+      <div class="for-card sr">
+        <div class="for-icon">&#129517;</div>
+        <div class="for-num">03</div>
+        <h3>The Quarter-Life Questioner</h3>
+        <p>Is this the right career? The right relationship? The right life? You have all the questions and no quiet space to actually sit with them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="inner">
+    <span class="label sr">What we offer</span>
+    <h2 class="h2 sr">Sessions shaped<br/>around <em>your life</em></h2>
+    <div class="services-grid">
+      <div class="svc-card sr">
+        <span class="svc-chip">1-on-1</span>
+        <h3>Video Session</h3>
+        <p>Fifty minutes of focused, private counselling on whatever's weighing on you — career confusion, relationship stress, loneliness, identity, or anxiety.</p>
+        <div><span class="price-num">Rs.799</span> <span class="price-per">/ session</span></div>
+        <ul class="svc-features">
+          <li>50 minute video call</li>
+          <li>Any topic, zero judgement</li>
+          <li>Licensed counsellor</li>
+          <li>Reschedule anytime</li>
+        </ul>
+      </div>
+      <div class="svc-card featured sr">
+        <span class="svc-chip">&#10022; Most Popular</span>
+        <h3>Monthly Wellness Pack</h3>
+        <p>Your steady support system for the month. Four sessions, WhatsApp check-ins, and curated resources matched to what you're going through.</p>
+        <div><span class="price-num">Rs.2,499</span> <span class="price-per">/ month</span></div>
+        <ul class="svc-features">
+          <li>4 sessions per month</li>
+          <li>WhatsApp support between sessions</li>
+          <li>Personalised resource kit</li>
+          <li>Same counsellor every time</li>
+        </ul>
+      </div>
+      <div class="svc-card sr">
+        <span class="svc-chip">Group</span>
+        <h3>The Circle</h3>
+        <p>Six to eight people, same stage of life, guided by a counsellor. Themes change weekly — loneliness, career, relationships, finding your ground.</p>
+        <div><span class="price-num">Rs.349</span> <span class="price-per">/ session</span></div>
+        <ul class="svc-features">
+          <li>75 minute group session</li>
+          <li>6-8 carefully matched people</li>
+          <li>Facilitated by a counsellor</li>
+          <li>New theme every week</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="inner">
+    <span class="label sr">The process</span>
+    <h2 class="h2 sr">Simple from<br/><em>the very first step</em></h2>
+    <div class="how-grid">
+      <div class="steps sr">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-content">
+            <h3>Book a free 15-min call</h3>
+            <p>Tell us what's on your mind. No commitment, no pressure — just a quiet conversation to understand what you need.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-content">
+            <h3>We match you to a counsellor</h3>
+            <p>Based on your concerns, language preference, and communication style. You can always switch if it doesn't feel right.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-content">
+            <h3>Your first session, on your terms</h3>
+            <p>Video call from wherever you are — private, comfortable, at a time that works for you. No commute, no waiting room.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-content">
+            <h3>Go at your own pace</h3>
+            <p>One session or ongoing support — entirely your call. We're here for as long as or as little as you need.</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual sr">
+        <div class="hc hc1">
+          <h4>"I finally feel like someone<br/><em>actually gets it."</em></h4>
+          <div class="avatars">
+            <div class="av">&#129489;</div>
+            <div class="av">&#128105;</div>
+            <div class="av">&#129489;</div>
+            <div class="av">&#128104;</div>
+          </div>
+          <div class="hc-tag"><span class="hc-tag-dot"></span> 500+ sessions completed</div>
+        </div>
+        <div class="hc hc2">
+          <h4>Your next session</h4>
+          <p>Thursday, 8:00 PM &nbsp;&middot;&nbsp; 50 minutes &nbsp;&middot;&nbsp; Video Call</p>
+          <div class="hc2-pills">
+            <span class="hc2-pill">Confirmed &#10003;</span>
+            <span class="hc2-pill">Reminder set</span>
+          </div>
+        </div>
+        <div class="hc hc3">
+          <div class="hc3-icon">&#128274;</div>
+          <div class="hc3-text">
+            <strong>End-to-end private</strong>
+            <span>Your sessions are fully confidential</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-section" id="stories">
+  <div class="inner">
+    <div class="testi-header">
+      <div>
+        <span class="label">Real stories</span>
+        <h2 class="h2">People who<br/><em>unpacked</em></h2>
+      </div>
+      <p style="color:rgba(255,255,255,.35);font-size:.87rem;max-width:260px;line-height:1.7;">Shared with permission. Names changed for privacy.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-col">
+        <div class="testi-card t-large sr">
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-quote">"I'd been in the city for two years and felt like I was slowly disappearing — performing okayness for everyone around me. Three sessions in, I started recognising myself again. Unpack gave me the space I didn't know I was missing."</p>
+          <div class="t-author">
+            <strong>Priya S.</strong>
+            <span>Software Engineer &nbsp;&middot;&nbsp; Moved from Coimbatore</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-col">
+        <div class="testi-card t-purple sr">
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-quote">"The Group Circle was unexpectedly powerful. Realising others felt exactly what I felt — it cracked something open in me."</p>
+          <div class="t-author">
+            <strong>Arjun M.</strong>
+            <span>Product Designer &nbsp;&middot;&nbsp; Moved from Jaipur</span>
+          </div>
+        </div>
+        <div class="testi-card t-light sr">
+          <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="t-quote">"Affordable, private, and actually helpful. My counsellor just got it. No generic advice, no judgement — just real conversation."</p>
+          <div class="t-author">
+            <strong>Sneha R.</strong>
+            <span>MBA Student &nbsp;&middot;&nbsp; Moved from Kolkata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="pricing-strip sr">
+  <div class="pricing-inner">
+    <div class="pricing-text">
+      <h2>Honest pricing.<br/>No surprises.</h2>
+      <p>Your first discovery call is always free.</p>
+    </div>
+    <div class="pricing-pills">
+      <div class="ppill"><strong>Free</strong><span>Discovery Call</span></div>
+      <div class="ppill"><strong>Rs.349</strong><span>Group Circle</span></div>
+      <div class="ppill"><strong>Rs.799</strong><span>1:1 Session</span></div>
+      <div class="ppill"><strong>Rs.2,499</strong><span>Monthly Pack</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="inner">
+    <span class="label sr">Common questions</span>
+    <h2 class="h2 sr">Things people<br/>usually <em>want to know</em></h2>
+    <div class="faq-grid">
+      <div class="faq-list sr">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is this actual counselling or just venting?<span class="faq-icon">+</span></button>
+          <div class="faq-a">All our counsellors hold M.Sc. or M.Phil degrees in Psychology and are trained in evidence-based approaches. Sessions are structured, goal-oriented conversations. That said, being heard is often the first real step to change.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Will anyone find out I'm seeing a counsellor?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Everything shared in your sessions is completely confidential. We follow strict ethical guidelines. The only exception is if there is an immediate risk to your safety or someone else's — and we'll always talk to you about that first.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What if I don't connect with my counsellor?<span class="faq-icon">+</span></button>
+          <div class="faq-a">It happens and it's completely okay. Just let us know and we'll match you with someone else — no awkward conversations, no extra charges.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can this help with serious mental health issues?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Unpack focuses on emotional wellness, life challenges, and personal growth. For clinical conditions like depression, OCD, or trauma, we'll refer you to a licensed clinical psychologist or psychiatrist. We'll always be honest about what support is best for you.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I know if I need counselling?<span class="faq-icon">+</span></button>
+          <div class="faq-a">If you've been feeling stuck, overwhelmed, lonely, or just "off" — that's reason enough. You don't need a crisis to deserve support. Many people find counselling most valuable before things get hard.</div>
+        </div>
+      </div>
+      <div class="faq-aside sr">
+        <div>
+          <h3>Still have<br/><em>questions?</em></h3>
+          <p>We're happy to answer anything before you book. Write to us and a real human will respond within a few hours.</p>
+        </div>
+        <a href="mailto:hello@unpackmylife.in">Write to us &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section" id="book">
+  <div class="cta-logo">
+    <a href="#" class="brand brand-cta" aria-label="Unpack">
+      <div class="brand-top">Unpack<span class="brand-glow"></span></div>
+      <div class="brand-sub">feel like yourself again</div>
+    </a>
+  </div>
+  <span class="label sr">Ready when you are</span>
+  <h2 class="h2 sr">Your first step takes<br/><em>fifteen minutes.</em></h2>
+  <p class="body-lg sr">A free discovery call. No commitment, no forms, no awkwardness. Just an honest conversation about what you're going through.</p>
+  <div class="cta-btns sr">
+    <a href="https://wa.me/message/X2LDINUBTC2DD1" class="btn-primary" target="_blank" rel="noopener">
+      Book Free Discovery Call
+      <span class="btn-arr">&#8594;</span>
+    </a>
+    <a href="mailto:hello@unpackmylife.in" class="btn-outline">&#9993; Email Us</a>
+  </div>
+  <p class="cta-note sr">hello@unpackmylife.in &nbsp;&middot;&nbsp; Mon-Sat 9am-9pm IST &nbsp;&middot;&nbsp; Response within 2 hours</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="brand brand-footer" aria-label="Unpack">
+        <div class="brand-top">Unpack<span class="brand-glow"></span></div>
+        <div class="brand-sub">feel like yourself again</div>
+      </a>
+      <p class="footer-desc">Emotional wellness for young Indians navigating life in the city.</p>
+      <span class="footer-crisis">Crisis helpline: iCall &mdash; 9152987821 (free &amp; confidential)</span>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">1:1 Video Session</a></li>
+        <li><a href="#services">Monthly Wellness Pack</a></li>
+        <li><a href="#services">The Circle (Group)</a></li>
+        <li><a href="https://wa.me/message/X2LDINUBTC2DD1" target="_blank" rel="noopener">Free Discovery Call</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#for-you">About Us</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="mailto:hello@unpackmylife.in">For Corporates</a></li>
+        <li><a href="#stories">Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:hello@unpackmylife.in">hello@unpackmylife.in</a></li>
+        <li><a href="https://wa.me/message/X2LDINUBTC2DD1" target="_blank" rel="noopener">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&#169; 2026 Unpack. All rights reserved.</span>
+    <span>Made with care in India &#127470;&#127475;</span>
+    <a href="mailto:hello@unpackmylife.in">Contact Us</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── Custom cursor ── */
+  var cur = document.getElementById("cursor");
+  var ring = document.getElementById("cursorRing");
+  var mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener("mousemove", function (e) {
+    mx = e.clientX;
+    my = e.clientY;
+    cur.style.left = mx + "px";
+    cur.style.top = my + "px";
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + "px";
+    ring.style.top = ry + "px";
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll("a, button, .for-card, .svc-card, .testi-card, .ppill, .step").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { cur.classList.add("hov"); ring.classList.add("hov"); });
+    el.addEventListener("mouseleave", function () { cur.classList.remove("hov"); ring.classList.remove("hov"); });
+  });
+
+  /* ── Nav scroll ── */
+  var nav = document.getElementById("nav");
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 40) { nav.classList.add("scrolled"); }
+    else { nav.classList.remove("scrolled"); }
+  });
+
+  /* ── Scroll reveal ── */
+  var srEls = document.querySelectorAll(".sr");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry, i) {
+        if (entry.isIntersecting) {
+          setTimeout(function () { entry.target.classList.add("visible"); }, i * 65);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    srEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    srEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+}());
+
+/* ── FAQ accordion ── */
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var isOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item.open").forEach(function (i) { i.classList.remove("open"); });
+  if (!isOpen) { item.classList.add("open"); }
+}
+</script>
+</body>
+</html>
